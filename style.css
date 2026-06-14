@@ -1,0 +1,337 @@
+/* RESET */
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family: Inter, system-ui, sans-serif;
+  background:#f5f7fb;
+  color:#222;
+}
+
+/* GLOBAL */
+img{
+  max-width:100%;
+  display:block;
+}
+
+.container, .container-kontak{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  /* background-color:#0d6efd; */
+}
+
+/* ================= HEADER ================= */
+.site-header{
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-weight:700;
+  font-size:20px;
+  text-decoration:none;
+  color:#222;
+}
+
+.logo span{
+  color:#0d6efd;
+}
+
+/* NAV */
+.main-nav{
+  display:flex;
+  gap:20px;
+}
+
+.main-nav a{
+  text-decoration:none;
+  color:#555;
+  font-weight:500;
+}
+
+.main-nav a:hover{
+  color:#0d6efd;
+}
+
+/* MOBILE NAV */
+@media (max-width:768px){
+  .main-nav{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:70px;
+    right:20px;
+    background:#fff;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .main-nav.active{
+    display:flex;
+  }
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:linear-gradient(135deg,#0d6efd,#6ea8fe);
+  color:rgb(255, 255, 255);
+  /* border-radius:0 0 30px 30px; */
+}
+
+.hero-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.hero-text h1{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.hero-text p{
+  opacity:0.9;
+}
+
+.hero-image{
+  display:flex;
+  justify-content:center;
+}
+
+.hero-image img{
+  max-width:350px;
+  border-radius:20px;
+}
+
+/* HP */
+@media (max-width:768px){
+  .hero-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-text h1{
+    font-size:24px;
+  }
+}
+
+/* ================= PRODUK ================= */
+.section{
+  padding:40px 0;
+}
+
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* GRID */
+.produk-grid{
+  flex-wrap: wrap;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  width: auto;
+}
+
+/* TABLET */
+@media (max-width:900px){
+  .produk-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* HP */
+@media (max-width:600px){
+  .produk-grid{
+    grid-template-columns:1fr;
+  }
+}
+ @media (max-width:600px){
+  .produk-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* .card img{
+  border-radius:12px;
+  height:200px;
+  object-fit:cover;
+} */
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+/* Tablet */
+@media (max-width:900px){
+  .card img{
+    height:170px;
+  }
+}
+
+/* HP */
+@media (max-width:600px){
+  .card img{
+    height:130px;
+  }
+}
+
+.card h3{
+  font-size:16px;
+  margin-top:8px;
+}
+
+.price{
+  color:#0d6efd;
+  font-weight:600;
+}
+
+.card-actions{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  background:#eee;
+}
+
+.btn.primary, .btn-primary2{
+  background:#0d6efd;
+  color:#fff;
+}
+
+.btn:hover{
+  opacity:0.85;
+}
+
+/* ================= FORM ================= */
+.form-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.form-row input,
+.form-row textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+/* ================= MODAL ================= */
+/* .modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.4);
+}
+
+.modal[aria-hidden="false"]{
+  display:flex;
+} */
+ .modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.5);
+  z-index:9999;
+}
+
+.modal[aria-hidden="false"]{
+  display:flex;
+}
+
+.modal-content{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  width:100%;
+  max-width:500px;
+}
+/* -----FITUR LIHAT ------ */
+.modal-content img{
+  max-height:80vh;
+  object-fit:contain;
+}
+
+/* ================= FOOTER ================= */
+.site-footer{
+  background:#fff;
+  margin-top:40px;
+  padding:20px;
+  text-align:center;
+  color:#666;
+}
+
+/* ================= CART ITEM ================= */
+.cart-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+  padding:8px;
+  border-bottom:1px solid #eee;
+}
+
+.cart-item img{
+  width:60px;
+  height:60px;
+  object-fit:cover;
+  border-radius:8px;
+  flex-shrink:0;
+}
+
+.cart-item div{
+  font-size:14px;
+}
